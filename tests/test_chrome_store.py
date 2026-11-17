@@ -28,6 +28,8 @@ def test_zip_has_manifest_at_top_and_no_developer_files(tmp_path):
     assert 'popup.html' in names and 'report.html' in names
     assert 'vendor/plotly.min.js' in names and 'lib/simulate.js' in names
     assert not any(n.startswith('tests/') or n == 'package.json' or '__pycache__' in n for n in names)
+    assert 'README.md' not in names
+    assert not any(n.endswith('.map') for n in names)
     version = json.loads((ROOT / 'chrome_extension' / 'manifest.json').read_text())['version']
     assert out.name == f'fantasy-schedule-luck-{version}.zip'
 

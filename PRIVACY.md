@@ -1,6 +1,6 @@
 # Privacy policy: Fantasy Schedule Luck
 
-*Effective November 8, 2026*
+*Effective November 8, 2026 · Last updated November 17, 2026*
 
 Fantasy Schedule Luck is a browser extension that builds a "schedule luck" report for your ESPN fantasy football league. This policy explains what it accesses and what happens to it.
 
@@ -18,13 +18,19 @@ The extension runs entirely in your browser. It has no server, no accounts, no a
 The extension can't see any other website or any other part of espn.com. Chrome enforces this through the permissions it requests.
 
 ## Things you choose to do
-- **Download PDF / Web page:** saves the report to your computer. The file contains your league's team names, records and scores, the same information every member of your league can see. It never contains your login cookies.
+- **Download PDF / Web page / CSV:** saves the report (or its table) to your computer. The file contains your league's team names, records and scores, the same information every member of your league can see. It never contains your login cookies. A saved web page includes everything it needs, so opening it doesn't contact any website.
 - **Copy as .env:** copies your league ID, season and login cookies to your clipboard, for use with the project's optional Python tool. Treat what you copy like a password: anyone with your `espn_s2` and `SWID` can use your ESPN account.
 
 ## What is not done
 - No data is sent to the developer or any third party. The only network requests go to ESPN.
 - Nothing is stored after you close the report tab. The extension uses no extension storage, cookies of its own, or tracking.
 - Your data is not sold, not used for advertising, and not used for anything other than building the report you asked for.
+
+## Third-party services
+The only service the extension contacts is ESPN, to load your league, just as ESPN's own site does when you view your league. ESPN's own privacy policy covers ESPN's handling of those requests. The extension uses no analytics, advertising, error-reporting or other outside services.
+
+## Changes to this policy
+If what the extension accesses ever changes, this policy will be updated before that version is published. The "Last updated" date above will change, and the change will be visible in this file's history on GitHub.
 
 ## Open source
 All of the extension's code is public, so you can check every point above: https://github.com/fajardgb/espn-fantasy-football-schedule-permutations

@@ -1,15 +1,17 @@
 /**
  * Assemble a standalone report .html file from the shared template, styles
- * and charts code. Mirrors render_html() in build_report.py.
+ * and charts code. Mirrors render_html(offline=True) in build_report.py.
+ *
+ * The extension's own copy of Plotly is written into the file, so the saved
+ * report works offline and never loads code from another site.
  */
 
-/** Same pinned version as build_report.py. */
-export const PLOTLY_CDN = 'https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js';
-
-export function standaloneHtml({ template, css, js, data }) {
+export function standaloneHtml({ template, css, js, plotly, data }) {
+  if (!plotly) throw new Error('standaloneHtml needs the Plotly library text');
   const pieces = {
     TITLE: `Schedule Luck ${data.league.year}`,
-    PLOTLY: `<script src="${PLOTLY_CDN}"></script>`,
+    // Keep a stray '</script' in the library from ending its block early
+    PLOTLY: `<script>${plotly.replaceAll('</script', '<\\/script')}</script>`,
     CSS: css,
     JS: js,
     // Keep '</script>' inside strings from closing the data block early

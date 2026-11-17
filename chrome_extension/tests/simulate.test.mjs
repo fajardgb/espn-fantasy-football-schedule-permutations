@@ -190,16 +190,19 @@ test('helpers', () => {
 });
 
 test('downloaded report file embeds everything it needs', async () => {
-  const { standaloneHtml, PLOTLY_CDN } = await import('../lib/standalone.js');
+  const { standaloneHtml } = await import('../lib/standalone.js');
   const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
   const league = parseLeague(fixture('espn_in_progress_season.json'));
   const data = await buildReportData(league, { numSchedules: 50, meta: { id: '9', year: 2026, name: 'A </script> League' } });
   const html = standaloneHtml({
     template: read('../report/report_template.html'), css: read('../report/report.css'),
-    js: read('../report/report.js'), data,
+    js: read('../report/report.js'), plotly: 'window.Plotly = {}; // "</script>" in a string', data,
   });
   assert.ok(!/__(TITLE|PLOTLY|CSS|JS|DATA)__/.test(html));
-  assert.ok(html.includes(PLOTLY_CDN));
+  // No code from other sites: the library is written into the file
+  assert.ok(!/<script[^>]+src=/.test(html));
+  assert.ok(html.includes('window.Plotly = {};'));
+  assert.ok(!html.includes('"</script>" in a string'));
   assert.ok(html.includes('window.renderReport'));
   // The data block survives a name containing </script>
   const block = html.match(/<script type="application\/json" id="report-data">([\s\S]*?)<\/script>/)[1];

@@ -1,6 +1,11 @@
 output/
 .venv
 
+# agents and skills
+.agents
+.claude
+skills-lock.json
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

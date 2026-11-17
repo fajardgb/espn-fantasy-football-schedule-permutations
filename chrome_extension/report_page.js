@@ -64,11 +64,11 @@ function fileName(league, extension) {
 
 /** A standalone .html file, built from the same files as build_report.py's reports. */
 async function reportFile(data) {
-  const [template, css, js] = await Promise.all(
-    ['report/report_template.html', 'report/report.css', 'report/report.js']
-      .map((path) => fetch(path).then((r) => r.text())),
+  const readText = async (path) => (await fetch(path)).text();
+  const [template, css, js, plotly] = await Promise.all(
+    ['report/report_template.html', 'report/report.css', 'report/report.js', 'vendor/plotly.min.js'].map(readText),
   );
-  return standaloneHtml({ template, css, js, data });
+  return standaloneHtml({ template, css, js, plotly, data });
 }
 
 function saveBlob(blob, name) {

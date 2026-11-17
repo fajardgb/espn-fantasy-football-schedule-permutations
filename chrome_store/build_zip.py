@@ -21,7 +21,8 @@ DIST = ROOT / 'dist'
 
 # Developer-only files and folders that don't belong in the package
 EXCLUDED_DIRS = {'tests', '__pycache__', 'node_modules'}
-EXCLUDED_FILES = {'package.json', 'package-lock.json', '.DS_Store'}
+# (README.md is for people installing from GitHub; Chrome doesn't need it)
+EXCLUDED_FILES = {'package.json', 'package-lock.json', 'README.md', '.DS_Store', 'Thumbs.db'}
 
 # Chrome Web Store limits for manifest fields
 LIMITS = {'name': 75, 'description': 132, 'short_name': 12}
