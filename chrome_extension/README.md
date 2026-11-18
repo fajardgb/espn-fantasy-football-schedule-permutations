@@ -3,26 +3,29 @@
 Build the schedule luck report for your ESPN fantasy football league right in your browser. There's nothing to install besides the extension, and no terminal or Python needed.
 
 Open your league on ESPN, click the extension, and click **Build report**. A new tab downloads your league, simulates 100,000 random schedules for every week of the season (a few seconds), and shows the full report:
-- **Playoff odds** for each team
+- **Where each team finishes**: each team's spread of final seeds
+- **Playoff odds** for each team, with your league's playoff format spelled out
 - **Schedule luck**: actual vs. expected win %
 - **What if you had their schedule?**: pick a team to see its record on every other team's real schedule, next to its actual record, or switch to **All teams** to see the whole league at once
-- **Where each team finishes**: each team's spread of final seeds
+- **Table view** with every team's numbers, downloadable as a CSV
 - A **"through week N"** picker that shows how the luck built up over the season
 
-Click **Download PDF** to save the full-season report as a PDF you can post in your league chat. **Web page (.html)** saves the version with the week picker instead. It opens in any browser.
+Click **Download PDF** to save the full-season report as a PDF you can post in your league chat. **Web page (.html)** saves the version with the week picker instead. It opens in any browser, even offline.
 
-## Install (takes about a minute)
-The extension isn't in the Chrome Web Store yet, so you install it from this folder:
+## Install
+**[Add Fantasy Schedule Luck from the Chrome Web Store](https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe)** and click **Add to Chrome**. Then click the puzzle-piece icon in Chrome's toolbar and pin **Fantasy Schedule Luck** so it's always visible. Chrome keeps it up to date automatically.
+
+It also works in other Chromium browsers that can install from the Chrome Web Store, such as Edge and Brave.
+
+### Installing from this folder instead (for testing changes)
+To try a version that isn't in the store yet, load it unpacked. If you have the store version installed, remove it first so you don't end up with two copies.
 
 1. Download this project: on the [GitHub page](https://github.com/fajardgb/espn-fantasy-football-schedule-permutations), click the green **Code** button → **Download ZIP**, and unzip it.
 2. In Chrome, go to `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose this `chrome_extension` folder.
-5. Click the puzzle-piece icon in Chrome's toolbar and pin **Fantasy Schedule Luck** so it's always visible.
 
-It also works in other Chromium browsers, such as Edge and Brave (use `edge://extensions` or `brave://extensions`).
-
-**Updating:** after downloading a newer version of the project, go to `chrome://extensions` and click the reload arrow on the extension's card.
+**Updating an unpacked copy:** after downloading a newer version of the project, go to `chrome://extensions` and click the reload arrow on the extension's card.
 
 ## Use
 1. Log in to ESPN and open your league on [fantasy.espn.com](https://fantasy.espn.com/football/). Any page with the league in its address works (league home, standings, your team).
@@ -39,7 +42,7 @@ If the season isn't in the page address, the extension picks the most recent sea
 Full details are in the [privacy policy](../PRIVACY.md).
 
 - **Your ESPN login never leaves your browser.** The extension has no server and collects nothing. It uses your login only to ask ESPN for your league's data, exactly as your browser does when you view your league.
-- **Downloaded reports (PDF or web page) don't include your login.** They contain team names, records and scores, the same things anyone in your league can see.
+- **Downloaded reports (PDF, web page or CSV) don't include your login.** They contain team names, records and scores, the same things anyone in your league can see.
 - Chrome describes the permissions as:
   - **"Read and change your data on fantasy.espn.com and lm-api-reads.fantasy.espn.com"**: needed to use your ESPN login and download your league from ESPN's fantasy service. The extension has no access to the rest of espn.com or any other site, and it doesn't change anything on ESPN.
   - Reading the current tab's address only happens when you click the extension (the `activeTab` permission), so it can't see your browsing otherwise.

@@ -16,17 +16,11 @@ It takes every team's real weekly scores and replays them against 100,000 random
 
 When it's done, you can download the whole thing as a **PDF** and drop it in your league chat.
 
-**How to install it (about 2 minutes)**
+**How to install it**
 
-It isn't on the Chrome Web Store yet, so you add it manually:
+It's free on the Chrome Web Store: https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe
 
-1. Go to the GitHub page: https://github.com/fajardgb/espn-fantasy-football-schedule-permutations
-2. Click the green **Code** button, then **Download ZIP**, and unzip it.
-3. In Chrome, go to `chrome://extensions` and turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select the `chrome_extension` folder inside what you unzipped.
-5. Click the puzzle-piece icon in Chrome's toolbar and pin **Fantasy Schedule Luck**.
-
-It also works in Edge and Brave.
+Click **Add to Chrome**, then pin it from the puzzle-piece icon in Chrome's toolbar. It also works in Edge and Brave.
 
 **How to use it**
 

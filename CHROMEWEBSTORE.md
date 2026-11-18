@@ -1,6 +1,8 @@
 # Chrome Web Store Listing: Fantasy Schedule Luck
 
-> Last Updated: 2026-11-17
+> Last Updated: 2026-11-18
+>
+> **Live:** https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe (version 0.2.3, public)
 
 Everything the Chrome Web Store Developer Dashboard asks for, ready to copy and paste, plus the version history and review notes. Keep this file up to date whenever the extension changes. Images are in [`chrome_store/images/`](chrome_store/images/). The upload file is made by:
 
@@ -72,10 +74,10 @@ Builds a schedule-luck report for the user's ESPN fantasy football league: it do
 | Asset | Dimensions | Status | Filename |
 |-------|-----------|--------|----------|
 | Store Icon | 128×128 PNG | ✅ Ready | `chrome_extension/icons/icon128.png` |
-| Screenshot 1 | 1280×800 | ✅ Ready (refreshed for 0.2.3) | `chrome_store/images/screenshot-1-playoff-odds.png` |
-| Screenshot 2 | 1280×800 | ✅ Ready (refreshed for 0.2.3) | `chrome_store/images/screenshot-2-luck.png` |
-| Screenshot 3 | 1280×800 | ✅ Ready (refreshed for 0.2.3) | `chrome_store/images/screenshot-3-what-if.png` |
-| Screenshot 4 | 1280×800 | ✅ Ready (refreshed for 0.2.3) | `chrome_store/images/screenshot-4-pdf.png` |
+| Screenshot 1 | 1280×800 | ✅ Uploaded with 0.2.3 | `chrome_store/images/screenshot-1-playoff-odds.png` |
+| Screenshot 2 | 1280×800 | ✅ Uploaded with 0.2.3 | `chrome_store/images/screenshot-2-luck.png` |
+| Screenshot 3 | 1280×800 | ✅ Uploaded with 0.2.3 | `chrome_store/images/screenshot-3-what-if.png` |
+| Screenshot 4 | 1280×800 | ✅ Uploaded with 0.2.3 | `chrome_store/images/screenshot-4-pdf.png` |
 | Screenshot 5 | 1280×800 | ✅ Ready | `chrome_store/images/screenshot-5-popup.png` |
 | Small Promo Tile | 440×280 | ✅ Ready | `chrome_store/images/promo-small-440x280.png` |
 | Marquee Promo Tile | 1400×560 | ⬜ Not created (optional) | |
@@ -168,8 +170,8 @@ Source: [`PRIVACY.md`](PRIVACY.md). It's live once pushed (checked 2026-11-17: l
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 0.2.3 | 2026-11-17 | Sections reordered (where each team finishes, playoff odds, schedule luck, what if, table). The league's playoff format is spelled out under Playoff odds. Table downloads as CSV. The "what if" view explains self-matchups. Saved web pages carry their own Plotly (work offline, nothing loaded from other sites). The developer README is left out of the package. | Draft (upload after 0.2.2's review finishes) |
-| 0.2.2 | 2026-11-11 | First store submission. Permissions narrowed to `cookies` + `activeTab` and the two ESPN hosts. Manifest description shortened to fit the 132-character limit. | Submitted |
+| 0.2.3 | 2026-11-17 | Sections reordered (where each team finishes, playoff odds, schedule luck, what if, table). The league's playoff format is spelled out under Playoff odds. Table downloads as CSV. The "what if" view explains self-matchups. Saved web pages carry their own Plotly (work offline, nothing loaded from other sites). The developer README is left out of the package. | Published 2026-11-18 (unlisted, then public) |
+| 0.2.2 | 2026-11-11 | First store submission. Permissions narrowed to `cookies` + `activeTab` and the two ESPN hosts. Manifest description shortened to fit the 132-character limit. | Approved; replaced by 0.2.3 |
 
 ## Publishing an update
 1. Raise `version` in `chrome_extension/manifest.json`. Every upload needs a higher version than the last.

@@ -52,14 +52,14 @@ In the example league, Owner 6's scores were good enough to win about 54% of the
 
 | | **Chrome extension** (easiest) | **Python tool** |
 |---|---|---|
-| Install | Add the extension to Chrome (about a minute) | Install uv, download the project, set up a `.env` file |
+| Install | [Add the extension to Chrome](https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe) (one click) | Install uv, download the project, set up a `.env` file |
 | Run | Open your league on ESPN, click **Build report** | `uv run python run_all.py` |
 | You get | The report in your browser, plus a **PDF** to share with your league | The same report as a web page, plus PNG plots and CSV files |
 
 ## Chrome extension
-1. Download this project: click the green **Code** button on the [GitHub page](https://github.com/fajardgb/espn-fantasy-football-schedule-permutations) → **Download ZIP**, and unzip it.
-2. In Chrome, go to `chrome://extensions`, turn on **Developer mode** (top right), click **Load unpacked**, and choose the `chrome_extension` folder inside the project.
-3. Log in to ESPN, open your league on [fantasy.espn.com](https://fantasy.espn.com/football/), click the extension's icon (pin it from the puzzle-piece menu), and click **Build report**.
+1. **[Install Fantasy Schedule Luck from the Chrome Web Store](https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe)** and pin it from the puzzle-piece menu in Chrome's toolbar.
+2. Log in to ESPN and open your league on [fantasy.espn.com](https://fantasy.espn.com/football/).
+3. Click the extension's icon, then **Build report**.
 
 Everything runs in your browser, and your ESPN login never leaves it. See the [extension's README](./chrome_extension/README.md) for details.
 
@@ -103,7 +103,7 @@ cp .env_example .env
 ```
 (On Windows PowerShell: `Copy-Item .env_example .env`.) Files starting with a dot can be hidden. On a Mac, press `Cmd + Shift + .` in Finder to show them.
 
-> **Shortcut: use the Chrome extension.** The [Chrome extension](./chrome_extension/) finds all four values for you. Open your league on ESPN, click the extension, click **Copy as .env**, and paste the result into `.env`. Installing it takes about a minute (see [its instructions](./chrome_extension/README.md)). If you use it, you can skip Steps 1 and 2 below.
+> **Shortcut: use the Chrome extension.** The [Chrome extension](./chrome_extension/) finds all four values for you. Open your league on ESPN, click the extension, click **Copy as .env**, and paste the result into `.env`. [Install it from the Chrome Web Store](https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe) (one click). If you use it, you can skip Steps 1 and 2 below.
 
 To fill it in by hand, open `.env` in any text editor and fill in the four values below. When you're done it should look like this (with your own values):
 ```

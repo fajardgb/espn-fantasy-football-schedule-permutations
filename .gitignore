@@ -1,6 +1,10 @@
 output/
 .venv
 
+.DS_Store
+
+reddit_post.txt
+
 # agents and skills
 .agents
 .claude
