@@ -163,7 +163,7 @@ export async function buildReportPdf(data) {
   }
 
   const pages = pdf.getNumberOfPages();
-  const footer = `Generated ${data.league.generated} - Fantasy Schedule Luck`;
+  const footer = `Generated ${data.league.generated} - Fantasy Football Schedule Luck`;
   for (let i = 1; i <= pages; i++) {
     pdf.setPage(i);
     pdf.setFont('helvetica', 'normal');

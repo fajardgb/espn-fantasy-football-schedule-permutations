@@ -57,7 +57,7 @@ In the example league, Owner 6's scores were good enough to win about 54% of the
 | You get | The report in your browser, plus a **PDF** to share with your league | The same report as a web page, plus PNG plots and CSV files |
 
 ## Chrome extension
-1. **[Install Fantasy Schedule Luck from the Chrome Web Store](https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe)** and pin it from the puzzle-piece menu in Chrome's toolbar.
+1. **[Install Fantasy Football Schedule Luck from the Chrome Web Store](https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe)** and pin it from the puzzle-piece menu in Chrome's toolbar.
 2. Log in to ESPN and open your league on [fantasy.espn.com](https://fantasy.espn.com/football/).
 3. Click the extension's icon, then **Build report**.
 

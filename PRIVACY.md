@@ -1,8 +1,8 @@
-# Privacy policy: Fantasy Schedule Luck
+# Privacy policy: Fantasy Football Schedule Luck
 
-*Effective November 8, 2026 · Last updated November 17, 2026*
+*Effective November 8, 2026 · Last updated December 3, 2026*
 
-Fantasy Schedule Luck is a browser extension that builds a "schedule luck" report for your ESPN fantasy football league. This policy explains what it accesses and what happens to it.
+Fantasy Football Schedule Luck is a browser extension that builds a "schedule luck" report for your ESPN fantasy football league. This policy explains what it accesses and what happens to it.
 
 ## The short version
 The extension runs entirely in your browser. It has no server, no accounts, no analytics and no ads. It doesn't collect, store, sell or share any information about you. The developer never receives your data.
@@ -38,4 +38,4 @@ All of the extension's code is public, so you can check every point above: https
 ## Contact
 Questions or concerns: open an issue at https://github.com/fajardgb/espn-fantasy-football-schedule-permutations/issues
 
-Fantasy Schedule Luck is not affiliated with or endorsed by ESPN.
+Fantasy Football Schedule Luck is not affiliated with or endorsed by ESPN.

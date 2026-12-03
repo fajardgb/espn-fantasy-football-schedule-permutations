@@ -68,7 +68,7 @@ export function validateInputs({ leagueId, year }) {
  */
 export function buildEnv({ leagueId, year, espnS2, swid }) {
   return [
-    '# Made by the Fantasy Schedule Luck Chrome extension.',
+    '# Made by the Fantasy Football Schedule Luck Chrome extension.',
     '# Keep this file private: ESPN_S2 and SWID work like a password for your ESPN account.',
     `LEAGUE_ID=${String(leagueId).trim()}`,
     `YEAR=${String(year).trim()}`,

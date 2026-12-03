@@ -1,6 +1,6 @@
-# Chrome Web Store Listing: Fantasy Schedule Luck
+# Chrome Web Store Listing: Fantasy Football Schedule Luck
 
-> Last Updated: 2026-11-18
+> Last Updated: 2026-12-03
 >
 > **Live:** https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe (version 0.2.3, public)
 
@@ -17,7 +17,7 @@ That writes `dist/fantasy-schedule-luck-<version>.zip`. It checks the manifest a
 ## Store Listing
 
 **Extension Name** (from the manifest, max 75 characters):
-Fantasy Schedule Luck
+Fantasy Football Schedule Luck
 
 **Short Description** (from the manifest, max 132 characters, currently 110):
 > See how much schedule luck shaped your ESPN fantasy football season: playoff odds, luck and what-if schedules.
@@ -26,7 +26,7 @@ Fantasy Schedule Luck
 ```
 Scored a ton of points and still missed the playoffs? Find out how much of your ESPN fantasy football season came down to schedule luck.
 
-Fantasy Schedule Luck takes every team's real weekly scores from your ESPN league and replays them against 100,000 random schedules that keep your league's real format: divisions, number of playoff spots and tiebreakers. Then it shows:
+Fantasy Football Schedule Luck takes every team's real weekly scores from your ESPN league and replays them against 100,000 random schedules that keep your league's real format: divisions, number of playoff spots and tiebreakers. Then it shows:
 
 • Where each team finishes: each team's spread of final seeds across all those schedules
 • Playoff odds: how often each team makes the playoffs, with your league's format spelled out
@@ -53,7 +53,7 @@ When you install it, Chrome says the extension can "read and change your data on
 SUPPORT
 Found a bug or have an idea? Open an issue at https://github.com/fajardgb/espn-fantasy-football-schedule-permutations/issues
 
-What's new in 0.2.3: sections reordered to start with where each team finishes, the league's playoff format is spelled out, the table can be downloaded as a CSV, and saved web pages work offline.
+What's new in 0.2.4: a new name (it was Fantasy Schedule Luck) and a new icon.
 
 Not affiliated with or endorsed by ESPN.
 ```
@@ -73,13 +73,13 @@ Builds a schedule-luck report for the user's ESPN fantasy football league: it do
 
 | Asset | Dimensions | Status | Filename |
 |-------|-----------|--------|----------|
-| Store Icon | 128×128 PNG | ✅ Ready | `chrome_extension/icons/icon128.png` |
-| Screenshot 1 | 1280×800 | ✅ Uploaded with 0.2.3 | `chrome_store/images/screenshot-1-playoff-odds.png` |
-| Screenshot 2 | 1280×800 | ✅ Uploaded with 0.2.3 | `chrome_store/images/screenshot-2-luck.png` |
-| Screenshot 3 | 1280×800 | ✅ Uploaded with 0.2.3 | `chrome_store/images/screenshot-3-what-if.png` |
-| Screenshot 4 | 1280×800 | ✅ Uploaded with 0.2.3 | `chrome_store/images/screenshot-4-pdf.png` |
-| Screenshot 5 | 1280×800 | ✅ Ready | `chrome_store/images/screenshot-5-popup.png` |
-| Small Promo Tile | 440×280 | ✅ Ready | `chrome_store/images/promo-small-440x280.png` |
+| Store Icon | 128×128 PNG | ✅ Ready (new for 0.2.4) | `chrome_extension/icons/icon128.png` |
+| Screenshot 1 | 1280×800 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/screenshot-1-playoff-odds.png` |
+| Screenshot 2 | 1280×800 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/screenshot-2-luck.png` |
+| Screenshot 3 | 1280×800 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/screenshot-3-what-if.png` |
+| Screenshot 4 | 1280×800 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/screenshot-4-pdf.png` |
+| Screenshot 5 | 1280×800 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/screenshot-5-popup.png` |
+| Small Promo Tile | 440×280 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/promo-small-440x280.png` |
 | Marquee Promo Tile | 1400×560 | ⬜ Not created (optional) | |
 
 ### Screenshot Notes
@@ -170,6 +170,7 @@ Source: [`PRIVACY.md`](PRIVACY.md). It's live once pushed (checked 2026-11-17: l
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.2.4 | 2026-12-03 | Renamed from Fantasy Schedule Luck to Fantasy Football Schedule Luck. New icon: a football arcing up the three bars. No changes to permissions or features. | Submitted 2026-12-03 |
 | 0.2.3 | 2026-11-17 | Sections reordered (where each team finishes, playoff odds, schedule luck, what if, table). The league's playoff format is spelled out under Playoff odds. Table downloads as CSV. The "what if" view explains self-matchups. Saved web pages carry their own Plotly (work offline, nothing loaded from other sites). The developer README is left out of the package. | Published 2026-11-18 (unlisted, then public) |
 | 0.2.2 | 2026-11-11 | First store submission. Permissions narrowed to `cookies` + `activeTab` and the two ESPN hosts. Manifest description shortened to fit the 132-character limit. | Approved; replaced by 0.2.3 |
 

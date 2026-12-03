@@ -1,4 +1,4 @@
-# Fantasy Schedule Luck (Chrome extension)
+# Fantasy Football Schedule Luck (Chrome extension)
 
 Build the schedule luck report for your ESPN fantasy football league right in your browser. There's nothing to install besides the extension, and no terminal or Python needed.
 
@@ -13,7 +13,7 @@ Open your league on ESPN, click the extension, and click **Build report**. A new
 Click **Download PDF** to save the full-season report as a PDF you can post in your league chat. **Web page (.html)** saves the version with the week picker instead. It opens in any browser, even offline.
 
 ## Install
-**[Add Fantasy Schedule Luck from the Chrome Web Store](https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe)** and click **Add to Chrome**. Then click the puzzle-piece icon in Chrome's toolbar and pin **Fantasy Schedule Luck** so it's always visible. Chrome keeps it up to date automatically.
+**[Add Fantasy Football Schedule Luck from the Chrome Web Store](https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe)** and click **Add to Chrome**. Then click the puzzle-piece icon in Chrome's toolbar and pin **Fantasy Football Schedule Luck** so it's always visible. Chrome keeps it up to date automatically.
 
 It also works in other Chromium browsers that can install from the Chrome Web Store, such as Edge and Brave.
 
