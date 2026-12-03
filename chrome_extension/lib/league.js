@@ -85,10 +85,46 @@ export function maskSecret(value, keep = 6) {
   return `${value.slice(0, keep)}…${value.slice(-4)}`;
 }
 
-/** ESPN's league data address. */
+const viewQuery = (views) => views.map((v) => `view=${encodeURIComponent(v)}`).join('&');
+
+/** ESPN's league data address (current season). */
 export function leagueApiUrl(leagueId, year, views = ['mSettings']) {
-  const query = views.map((v) => `view=${encodeURIComponent(v)}`).join('&');
-  return `${API_BASE}/seasons/${year}/segments/0/leagues/${leagueId}?${query}`;
+  return `${API_BASE}/seasons/${year}/segments/0/leagues/${leagueId}?${viewQuery(views)}`;
+}
+
+/** Where ESPN keeps past seasons: the league's history, answered as a list of seasons. */
+export function leagueHistoryUrl(leagueId, year, views = ['mSettings']) {
+  return `${API_BASE}/leagueHistory/${leagueId}?seasonId=${year}&${viewQuery(views)}`;
+}
+
+/** The requested season from a league-history answer, or null when it isn't there. */
+export function seasonFromHistory(body, year) {
+  const seasons = Array.isArray(body) ? body : body ? [body] : [];
+  return seasons.find((s) => s && (s.seasonId == null || Number(s.seasonId) === Number(year))) ?? null;
+}
+
+/**
+ * Download a league's data for one season. ESPN only serves the current season
+ * at the usual address; for past seasons it answers 401 (or 404) there and the
+ * data lives in the league's history instead, so try that before giving up.
+ * Network failures are thrown; ESPN's error answers are returned.
+ *
+ * @returns {Promise<{status: number, body: object|null}>} body is null unless found
+ */
+export async function fetchLeague(leagueId, year, { views = ['mSettings'], fetchFn = (...args) => fetch(...args) } = {}) {
+  const options = { credentials: 'include' };
+  const response = await fetchFn(leagueApiUrl(leagueId, year, views), options);
+  if (response.ok) return { status: response.status, body: await response.json() };
+  if (response.status === 401 || response.status === 404) {
+    try {
+      const past = await fetchFn(leagueHistoryUrl(leagueId, year, views), options);
+      const season = past.ok ? seasonFromHistory(await past.json(), year) : null;
+      if (season) return { status: 200, body: season };
+    } catch {
+      // keep ESPN's first answer
+    }
+  }
+  return { status: response.status, body: null };
 }
 
 /**

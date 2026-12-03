@@ -5,7 +5,7 @@
  * Opened by the popup as report.html?league=<id>&year=<season>.
  */
 import { API_VIEWS, parseLeague } from './lib/espn.js';
-import { describeLeagueResponse, leagueApiUrl, validateInputs } from './lib/league.js';
+import { describeLeagueResponse, fetchLeague, validateInputs } from './lib/league.js';
 import { buildReportData } from './lib/simulate.js';
 import { standaloneHtml } from './lib/standalone.js';
 import { buildReportPdf } from './report_pdf.js';
@@ -39,21 +39,21 @@ function showProblem(paragraphs) {
 }
 
 async function downloadLeague(leagueId, year) {
-  let response;
+  let result;
   try {
-    response = await fetch(leagueApiUrl(leagueId, year, API_VIEWS), { credentials: 'include' });
+    result = await fetchLeague(leagueId, year, { views: API_VIEWS });
   } catch {
     throw new ReportProblem('Couldn’t reach ESPN. Check your internet connection and try again.');
   }
-  if (response.status === 401) {
+  if (result.status === 401) {
     throw new ReportProblem(
       'ESPN wouldn’t share this league’s data. Private leagues need you to be logged in to ESPN in this browser.',
       { cause: 401 });
   }
-  if (!response.ok) {
-    throw new ReportProblem(describeLeagueResponse(response.status, null, true).message, { cause: response.status });
+  if (!result.body) {
+    throw new ReportProblem(describeLeagueResponse(result.status, null, true).message, { cause: result.status });
   }
-  return response.json();
+  return result.body;
 }
 
 // ----------------------------------------------------------- download file

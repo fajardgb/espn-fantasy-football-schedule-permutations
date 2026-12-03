@@ -53,7 +53,7 @@ When you install it, Chrome says the extension can "read and change your data on
 SUPPORT
 Found a bug or have an idea? Open an issue at https://github.com/fajardgb/espn-fantasy-football-schedule-permutations/issues
 
-What's new in 0.2.4: a new name (it was Fantasy Schedule Luck) and a new icon.
+What's new in 0.2.5: reports for past seasons work again (ESPN keeps them at a different address).
 
 Not affiliated with or endorsed by ESPN.
 ```
@@ -74,16 +74,16 @@ Builds a schedule-luck report for the user's ESPN fantasy football league: it do
 | Asset | Dimensions | Status | Filename |
 |-------|-----------|--------|----------|
 | Store Icon | 128×128 PNG | ✅ Ready (new for 0.2.4) | `chrome_extension/icons/icon128.png` |
-| Screenshot 1 | 1280×800 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/screenshot-1-playoff-odds.png` |
-| Screenshot 2 | 1280×800 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/screenshot-2-luck.png` |
-| Screenshot 3 | 1280×800 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/screenshot-3-what-if.png` |
-| Screenshot 4 | 1280×800 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/screenshot-4-pdf.png` |
-| Screenshot 5 | 1280×800 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/screenshot-5-popup.png` |
-| Small Promo Tile | 440×280 | ✅ Ready (refreshed for 0.2.4) | `chrome_store/images/promo-small-440x280.png` |
+| Screenshot 1 | 1280×800 | ✅ Ready (refreshed for 0.2.5) | `chrome_store/images/screenshot-1-playoff-odds.png` |
+| Screenshot 2 | 1280×800 | ✅ Ready (refreshed for 0.2.5) | `chrome_store/images/screenshot-2-luck.png` |
+| Screenshot 3 | 1280×800 | ✅ Ready (refreshed for 0.2.5) | `chrome_store/images/screenshot-3-what-if.png` |
+| Screenshot 4 | 1280×800 | ✅ Ready (refreshed for 0.2.5) | `chrome_store/images/screenshot-4-pdf.png` |
+| Screenshot 5 | 1280×800 | ✅ Ready (refreshed for 0.2.5) | `chrome_store/images/screenshot-5-popup.png` |
+| Small Promo Tile | 440×280 | ✅ Ready (refreshed for 0.2.5) | `chrome_store/images/promo-small-440x280.png` |
 | Marquee Promo Tile | 1400×560 | ⬜ Not created (optional) | |
 
 ### Screenshot Notes
-Upload them in numbered order. All of them come from the anonymized demo league (team names "Owner 1" to "Owner 13"), with no ESPN logos or real names.
+Upload them in numbered order. All of them come from the anonymized demo league (team names "Owner 1" to "Owner 12"), with no ESPN logos or real names.
 1. Playoff odds, with the league's format listed above the chart
 2. The schedule luck scatterplot (actual vs. expected win %)
 3. "What if you had their schedule?" for one team, with the note on self-matchups
@@ -174,6 +174,7 @@ Source: [`PRIVACY.md`](PRIVACY.md). It's live once pushed (checked 2026-11-17: l
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.2.5 | 2026-12-03 | Past seasons: when ESPN refuses a past season at the usual address, the report and the popup's league check read it from the league's history (same ESPN host, no new permissions). Screenshots now show teams Owner 1 to Owner 12. | Not yet submitted |
 | 0.2.4 | 2026-12-03 | Renamed from Fantasy Schedule Luck to Fantasy Football Schedule Luck. New icon: a football arcing up the three bars. No changes to permissions or features. | Submitted 2026-12-03 |
 | 0.2.3 | 2026-11-17 | Sections reordered (where each team finishes, playoff odds, schedule luck, what if, table). The league's playoff format is spelled out under Playoff odds. Table downloads as CSV. The "what if" view explains self-matchups. Saved web pages carry their own Plotly (work offline, nothing loaded from other sites). The developer README is left out of the package. | Published 2026-11-18 (unlisted, then public) |
 | 0.2.2 | 2026-11-11 | First store submission. Permissions narrowed to `cookies` + `activeTab` and the two ESPN hosts. Manifest description shortened to fit the 132-character limit. | Approved; replaced by 0.2.3 |

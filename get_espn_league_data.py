@@ -263,18 +263,43 @@ class ESPNFantasyFootball:
         """
         self.league_id = league_id
         self.year = year
-        self.base_url = (
-            f"https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/"
-            f"seasons/{year}/segments/0/leagues/{league_id}"
-        )
+        api = "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl"
+        self.base_url = f"{api}/seasons/{year}/segments/0/leagues/{league_id}"
+        # ESPN serves only a league's current season at base_url. Earlier
+        # seasons answer 401 there and are served from the league's history.
+        self.history_url = f"{api}/leagueHistory/{league_id}"
         self.cookies = {}
         if espn_s2 and swid:
             self.cookies = {"espn_s2": espn_s2, "SWID": swid}
         self._data: Optional[dict] = None
 
+    def _get(self, url: str, params: dict) -> requests.Response:
+        try:
+            return requests.get(url, params=params, cookies=self.cookies, timeout=30)
+        except requests.ConnectionError:
+            raise SetupError("Couldn't reach ESPN. Check your internet connection and try again.")
+        except requests.Timeout:
+            raise SetupError("ESPN took too long to respond. Try again in a minute.")
+
+    def _from_history(self, views: List[str]) -> Optional[dict]:
+        """The season from the league's history (for past seasons), or None if it isn't there."""
+        response = self._get(self.history_url, {"view": views, "seasonId": self.year})
+        if response.status_code != 200:
+            return None
+        seasons = response.json()
+        if isinstance(seasons, dict):
+            seasons = [seasons]
+        for season in seasons or []:
+            if isinstance(season, dict) and season.get("seasonId") in (self.year, None):
+                return season
+        return None
+
     def _make_request(self, views: List[str]) -> dict:
         """
         Make authenticated request to ESPN API.
+
+        Tries the current-season address first, then the league's history,
+        which is where ESPN keeps past seasons.
 
         Args:
             views: List of API views to retrieve
@@ -283,20 +308,13 @@ class ESPNFantasyFootball:
             JSON response data
 
         Raises:
-            requests.RequestException: If the API request fails
+            SetupError: with a plain-language explanation if the request fails
         """
-        params = {"view": views}
-        try:
-            response = requests.get(
-                self.base_url,
-                params=params,
-                cookies=self.cookies,
-                timeout=30
-            )
-        except requests.ConnectionError:
-            raise SetupError("Couldn't reach ESPN. Check your internet connection and try again.")
-        except requests.Timeout:
-            raise SetupError("ESPN took too long to respond. Try again in a minute.")
+        response = self._get(self.base_url, {"view": views})
+        if response.status_code in (401, 404):
+            past_season = self._from_history(views)
+            if past_season is not None:
+                return past_season
 
         if response.status_code == 401:
             if self.cookies:

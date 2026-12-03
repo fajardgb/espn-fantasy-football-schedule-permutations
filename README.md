@@ -1,10 +1,12 @@
 # ESPN Fantasy Football playoff probability analysis
 
-In my 2025 fantasy football season, I scored the 2nd-most points in my 12-team league and still missed the playoffs. That raised a question: how unlucky was I, really? This project answers it for any ESPN league.
+In my 2025 fantasy football season, I scored the 3rd-most points in my 12-team league (just 0.28 behind 2nd), went 5-9 and missed the playoffs, where 6 of the 12 teams get in. That raised a question: how unlucky was I, really? This project answers it for any ESPN league.
 
-Here's an example from an anonymized 12-team league, where 6 teams make the playoffs. **Owner 6** scored the 5th-most points but went 6-8 and missed the playoffs. Replaying the same weekly scores against 100,000 random schedules, Owner 6 makes the playoffs 68% of the time. Owner 3 *did* make it at 7-7, despite scoring about 100 fewer points.
+Here's that league, with every owner's name anonymized. I'm **Owner 6**. Replaying the same weekly scores against 100,000 random schedules, Owner 6 makes the playoffs 85% of the time. Meanwhile **Owner 1** went 10-4 with only the 7th-most points, and makes the playoffs in fewer than half of the simulated seasons.
 
-![playoff_probabilities](./output_example/leaguedemo_year2025/leaguedemo_year2025_playoff_probabilities.png)
+![Playoff odds for the example league](./output_example/league12345_year2025/report_playoff_odds.png)
+
+*This league's schedule wasn't saved at the time, so these simulations use random round-robin schedules. With a league's real schedule, the simulation keeps its exact format, as in the [full example report](#the-shareable-report) below.*
 
 ## Understanding schedule luck
 Fantasy football has inherent randomness. Your record doesn't just depend on how well your team performs - it also depends on when you face each opponent. You could have a great week but lose to the one person who had an even better week. Conversely, you could squeak by with a mediocre score because you happened to face the lowest-scoring team that week.
@@ -37,7 +39,7 @@ Not yet modeled: playoff tiebreakers other than total points and head-to-head, a
 
 Playoff odds show *what* the schedule cost a team, but not *how much* luck was involved. To measure that directly, the simulation also produces a luck scatterplot:
 
-![luck_scatterplot](./output_example/leaguedemo_year2025/leaguedemo_year2025_luck_scatterplot.png)
+![Schedule luck scatterplot for the example league](./output_example/league12345_year2025/report_luck.png)
 
 - **Expected Win % (x-axis):** a team's average win percentage across all simulated schedules (ties count as half a win)
 - **Actual Win % (y-axis):** the team's real record (ties count as half a win)
@@ -45,7 +47,7 @@ Playoff odds show *what* the schedule cost a team, but not *how much* luck was i
 
 Teams on the dashed diagonal got exactly the record their scores earned. Teams above it (top-left, **lucky**) won more games than their scores deserved; teams below it (bottom-right, **unlucky**) won fewer.
 
-In the example league, Owner 6's scores were good enough to win about 54% of the time across all simulated schedules, yet they finished 6-8 (43%). That's a luck index of −11, the unluckiest team in the league. At the other end, Owner 1 went 10-4 (71%) with scores that earned about 62%, a luck index of +9.
+In my case, my scores were good enough to win about 60% of the time across all simulated schedules, yet I finished 5-9 (36%). That's a luck index of −24, the unluckiest team in the league. At the other end, Owner 1 went 10-4 (71%) with scores that earned about 50%, a luck index of +21.
 
 
 # Two ways to use it
@@ -163,20 +165,20 @@ This downloads your league from ESPN, runs the simulations, saves the plots, and
 - `--seed 7`: change the random seed (default 42)
 
 ## The shareable report
-The report is a single `.html` file with interactive charts and a **"through week N"** slider that shows how the luck built up over the season. Open it in any browser, send it to your league, or host it as a static web page. Add `#week=5` to the end of its address to open it at a given week.
+The report is a single `.html` file with a **"through week N"** picker that shows how the luck built up over the season. Open it in any browser, send it to your league, or host it as a static web page. Add `#week=5` to the end of its address to open it at a given week.
 
 It contains:
-- **Playoff odds** for each team
-- **Schedule luck**: actual vs. expected win %, colored by luck index
-- **What if you had their schedule?**: a heatmap of every team's record if it had played every other team's real schedule
 - **Where each team finishes**: the distribution of final seeds for each team, one small chart per team
-- A table view of the numbers
+- **Playoff odds** for each team, with the league's playoff format spelled out
+- **Schedule luck**: actual vs. expected win %, colored by luck index
+- **What if you had their schedule?**: any team's record with every other team's real schedule, next to its actual record, or the whole league at once
+- A **table view** of the numbers, which you can download as a CSV
 
-Here's the full report for the example league (built from an anonymized real league):
+Here's the full report for a second anonymized league from 2025. Its schedule and settings were downloaded from ESPN, so the report has every section, including the week picker and "What if you had their schedule?":
 
-![full_report](./output_example/leaguedemo_year2025/report_full.png)
+![Full report for the second example league](./output_example/leaguedemo_year2025/report_full.png)
 
-To try the interactive version (slider, hover details), download [the example report file](./output_example/leaguedemo_year2025/leaguedemo_year2025_report.html) and open it in your browser.
+To try it yourself (week picker, team picker, CSV download), download [the example report file](./output_example/leaguedemo_year2025/leaguedemo_year2025_report.html) and open it in your browser.
 
 ## Running the steps separately
 `run_all.py` runs these three scripts in order. You can also run them one at a time:
@@ -226,5 +228,5 @@ The results CSV contains these columns:
 | `Playoff %` | Share of simulated schedules in which the team made the playoffs |
 
 Example outputs:
-- [`output_example/leaguedemo_year2025/`](./output_example/leaguedemo_year2025/): a complete set of outputs (report, plots, and data files) built from an anonymized real league.
-- [`output_example/league12345_year2025/`](./output_example/league12345_year2025/): the plots from my own 2025 season. They were made before schedule and settings files existed, so they use random round-robin schedules without divisions.
+- [`output_example/league12345_year2025/`](./output_example/league12345_year2025/): my 2025 league from the story at the top, with owners anonymized as Owner 1–12. Its data was saved before this tool downloaded schedules and settings, so it uses random round-robin schedules without divisions, and its report covers the full season only.
+- [`output_example/leaguedemo_year2025/`](./output_example/leaguedemo_year2025/): a second anonymized 2025 league, with its real schedule, divisions and settings: a complete set of outputs (report, plots, and data files).

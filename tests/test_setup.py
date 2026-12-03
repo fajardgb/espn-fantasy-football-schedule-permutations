@@ -154,6 +154,39 @@ def test_run_cli_prints_message_without_traceback(capsys):
     assert 'Error: Fix your .env' in capsys.readouterr().err
 
 
+class JsonResponse(FakeResponse):
+    def __init__(self, status_code, body):
+        super().__init__(status_code)
+        self.body = body
+
+    def json(self):
+        return self.body
+
+
+def test_past_season_comes_from_league_history(monkeypatch):
+    """ESPN answers 401 for a past season at the usual address; it lives in the league's history."""
+    calls = []
+
+    def fake_get(url, params=None, **kwargs):
+        calls.append((url, params))
+        if 'leagueHistory' in url:
+            return JsonResponse(200, [{'seasonId': 2025, 'settings': {'name': 'Old'}}])
+        return JsonResponse(401, None)
+    monkeypatch.setattr(espn.requests, 'get', fake_get)
+
+    data = ESPNFantasyFootball(7, 2025, 'abc', '{x}').fetch()
+    assert data == {'seasonId': 2025, 'settings': {'name': 'Old'}}
+    assert calls[1][0].endswith('/leagueHistory/7') and calls[1][1]['seasonId'] == 2025
+
+
+def test_history_without_that_season_keeps_original_error(monkeypatch):
+    def fake_get(url, params=None, **kwargs):
+        return JsonResponse(200, []) if 'leagueHistory' in url else JsonResponse(404, None)
+    monkeypatch.setattr(espn.requests, 'get', fake_get)
+    with pytest.raises(SetupError, match='couldn.t find league 7 for the 2025'):
+        ESPNFantasyFootball(7, 2025).fetch()
+
+
 @pytest.mark.parametrize('status,message', [(400, 'error 400'), (403, 'error 403'),
                                             (503, "ESPN's servers")])
 def test_other_http_errors(monkeypatch, status, message):

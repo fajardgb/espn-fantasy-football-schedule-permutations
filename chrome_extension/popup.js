@@ -5,7 +5,7 @@ import {
   buildEnv,
   defaultSeason,
   describeLeagueResponse,
-  leagueApiUrl,
+  fetchLeague,
   maskSecret,
   parseLeagueUrl,
   validateInputs,
@@ -117,11 +117,9 @@ async function checkLeague() {
   }
 
   setStatus(status, 'info', 'Checking with ESPN…');
-  let response;
-  let body = null;
+  let answer;
   try {
-    response = await fetch(leagueApiUrl(leagueId, year), { credentials: 'include' });
-    if (response.ok) body = await response.json();
+    answer = await fetchLeague(leagueId, year);
   } catch {
     if (checkId === state.checkId) {
       setStatus(status, 'warning', 'Couldn’t reach ESPN. Check your internet connection.');
@@ -130,7 +128,7 @@ async function checkLeague() {
   }
   if (checkId !== state.checkId) return; // the user changed the inputs meanwhile
 
-  const result = describeLeagueResponse(response.status, body, Boolean(state.espnS2 && state.swid));
+  const result = describeLeagueResponse(answer.status, answer.body, Boolean(state.espnS2 && state.swid));
   state.leagueIsPublic = Boolean(result.league?.isPublic);
   const extra = result.ok && state.leagueIsPublic && !state.espnS2 ? ' · public league, no login needed' : '';
   setStatus(status, result.level, result.message + extra);

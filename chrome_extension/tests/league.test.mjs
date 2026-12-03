@@ -6,7 +6,9 @@ import {
   buildEnv,
   defaultSeason,
   describeLeagueResponse,
+  fetchLeague,
   leagueApiUrl,
+  leagueHistoryUrl,
   maskSecret,
   parseLeagueUrl,
   validateInputs,
@@ -98,4 +100,42 @@ test('describes ESPN responses', () => {
   assert.match(describeLeagueResponse(400, null, true).message, /couldn’t find/);
   assert.equal(describeLeagueResponse(503, null, true).level, 'warning');
   assert.equal(describeLeagueResponse(200, { settings: {} }, true).message, 'League found');
+});
+
+const reply = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
+
+test('past seasons come from the league history', async () => {
+  const urls = [];
+  const fetchFn = async (url) => {
+    urls.push(url);
+    return url.includes('/leagueHistory/') ? reply(200, [{ seasonId: 2024, settings: { name: 'Old' } }]) : reply(401, null);
+  };
+  const result = await fetchLeague('7', 2024, { fetchFn });
+  assert.deepEqual(result, { status: 200, body: { seasonId: 2024, settings: { name: 'Old' } } });
+  assert.equal(urls[1], leagueHistoryUrl('7', 2024));
+  assert.match(urls[1], /leagueHistory\/7\?seasonId=2024&view=mSettings$/);
+});
+
+test('the current season is used as-is', async () => {
+  let calls = 0;
+  const fetchFn = async () => { calls += 1; return reply(200, { seasonId: 2025 }); };
+  assert.deepEqual(await fetchLeague('7', 2025, { fetchFn }), { status: 200, body: { seasonId: 2025 } });
+  assert.equal(calls, 1);
+});
+
+test('keeps ESPN\'s first answer when the history lacks that season', async () => {
+  const fetchFn = async (url) => (url.includes('/leagueHistory/') ? reply(200, [{ seasonId: 2019 }]) : reply(404, null));
+  assert.deepEqual(await fetchLeague('7', 2024, { fetchFn }), { status: 404, body: null });
+  const failing = async (url) => {
+    if (url.includes('/leagueHistory/')) throw new TypeError('offline');
+    return reply(401, null);
+  };
+  assert.deepEqual(await fetchLeague('7', 2024, { fetchFn: failing }), { status: 401, body: null });
+});
+
+test('server errors are not retried in the history', async () => {
+  let calls = 0;
+  const fetchFn = async () => { calls += 1; return reply(503, null); };
+  assert.deepEqual(await fetchLeague('7', 2024, { fetchFn }), { status: 503, body: null });
+  assert.equal(calls, 1);
 });
