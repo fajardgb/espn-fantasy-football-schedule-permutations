@@ -90,7 +90,11 @@ Upload them in numbered order. All of them come from the anonymized demo league 
 4. The three PDF pages
 5. The popup on a league page, with the three steps to use it
 
-Refresh screenshots 1–4 whenever the report's layout changes. Screenshot 5 only needs refreshing when the popup changes.
+Remake all of them (and the promo tile) with one command whenever the report, popup, name or icon changes. It needs Google Chrome and takes about 15 seconds:
+```
+uv run chrome_store/make_images.py
+```
+It runs the real extension pages against the anonymized demo league, so the images always match the current code.
 
 ---
 
@@ -177,7 +181,7 @@ Source: [`PRIVACY.md`](PRIVACY.md). It's live once pushed (checked 2026-11-17: l
 ## Publishing an update
 1. Raise `version` in `chrome_extension/manifest.json`. Every upload needs a higher version than the last.
 2. Run `uv run python chrome_store/build_zip.py`.
-3. Add a Version History row above, and update the detailed description and screenshots if features changed.
+3. Add a Version History row above. If features, the name or the icon changed, update the detailed description and run `uv run chrome_store/make_images.py`.
 4. Upload the new zip on the Package tab and submit for review.
 
 ---

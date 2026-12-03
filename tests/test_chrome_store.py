@@ -48,3 +48,9 @@ def test_every_file_the_extension_loads_is_packaged(tmp_path):
         referenced |= {p.lstrip('./') for p in re.findall(r"from '(\./[^']+)'", module.read_text())}
     missing = referenced - names
     assert not missing, f'not packaged: {sorted(missing)}'
+
+
+def test_image_script_is_valid_python():
+    """make_images.py needs Chrome to run, so just check it parses."""
+    import ast
+    ast.parse((ROOT / 'chrome_store' / 'make_images.py').read_text())
